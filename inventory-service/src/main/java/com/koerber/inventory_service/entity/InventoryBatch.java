@@ -1,0 +1,34 @@
+package com.koerber.inventory_service.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "inventory_batch")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class InventoryBatch {
+
+    @Id
+    @Column(name = "batch_id")
+    private Long batchId;
+
+    @Column(name = "product_id")
+    private Long productId;
+
+    @Column(name = "product_name")
+    private String productName;
+
+    private Integer quantity;
+
+    @Column(name = "expiry_date")
+    private LocalDate expiryDate;
+}
